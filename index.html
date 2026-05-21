@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LRT Астана</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#eef3f9;
+color:#222;
+line-height:1.6;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#071c34;
+padding:20px;
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,0.3);
+}
+
+header h1{
+text-align:center;
+color:white;
+margin-bottom:15px;
+font-size:32px;
+}
+
+nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+nav button{
+padding:12px 20px;
+border:none;
+border-radius:12px;
+background:#0f6fff;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+nav button:hover{
+background:#0050c8;
+transform:scale(1.05);
+}
+
+.hero{
+height:100vh;
+background:url('https://upload.wikimedia.org/wikipedia/commons/0/0f/Astana_LRT_construction.jpg') center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero-box{
+background:rgba(0,0,0,0.65);
+padding:40px;
+border-radius:25px;
+color:white;
+max-width:900px;
+}
+
+.hero h2{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+}
+
+section{
+padding:120px 25px 80px;
+max-width:1300px;
+margin:auto;
+}
+
+.section-title{
+text-align:center;
+font-size:42px;
+margin-bottom:40px;
+color:#071c34;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h3{
+margin-bottom:15px;
+font-size:28px;
+color:#0f6fff;
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.routes{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.routes table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+.routes th,
+.routes td{
+padding:15px;
+border:1px solid #ccc;
+text-align:center;
+}
+
+.routes th{
+background:#0f6fff;
+color:white;
+}
+
+.ticket{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.ticket-box{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.ticket-box h3{
+font-size:28px;
+margin-bottom:15px;
+color:#0f6fff;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:240px;
+object-fit:cover;
+border-radius:20px;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+.news{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.news button{
+margin-top:20px;
+padding:14px 22px;
+background:#0f6fff;
+border:none;
+border-radius:12px;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+.news button:hover{
+background:#0050c8;
+}
+
+footer{
+background:#071c34;
+color:white;
+text-align:center;
+padding:35px;
+margin-top:50px;
+}
+
+.topBtn{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#0f6fff;
+color:white;
+border:none;
+padding:15px;
+border-radius:50%;
+font-size:20px;
+cursor:pointer;
+display:none;
+}
+
+.topBtn:hover{
+background:#0050c8;
+}
+
+@media(max-width:700px){
+
+.hero h2{
+font-size:38px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.section-title{
+font-size:34px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>LRT Астана</h1>
+
+<nav>
+<button onclick="go('about')">О проекте</button>
+<button onclick="go('advantages')">Преимущества</button>
+<button onclick="go('routes')">Маршрут</button>
+<button onclick="go('tickets')">Билеты</button>
+<button onclick="go('gallery')">Фото</button>
+<button onclick="go('news')">Новости</button>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-box">
+
+<h2>LRT — транспорт будущего Астаны</h2>
+
+<p>
+Современная система легкорельсового транспорта создаётся для быстрого,
+экологичного и удобного передвижения жителей и гостей города.
+LRT позволит сократить пробки, улучшить экологию и сделать поездки комфортнее.
+</p>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="section-title">О проекте LRT</h2>
+
+<div class="cards">
+
+<div class="card">
+
+
+<h3>Современный транспорт</h3>
+
+<p>
+LRT — это современная транспортная система,
+которая соединит важные районы города.
+Поезда будут двигаться быстро,
+без пробок и задержек.
+Пассажиры смогут комфортно добираться
+до аэропорта, вокзалов и крупных объектов города.
+</p>
+
+</div>
+
+<div class="card">
+
+
+
+<h3>Экологичность</h3>
+
+<p>
+Система работает на электричестве,
+поэтому значительно уменьшает загрязнение воздуха.
+Использование LRT помогает сократить количество автомобилей
+на дорогах и улучшить экологическую ситуацию в городе.
+</p>
+
+</div>
+
+<div class="card">
+
+
+<h3>Удобство</h3>
+
+<p>
+Современные станции будут оборудованы эскалаторами,
+электронными табло и удобными зонами ожидания.
+Пассажиры смогут быстро оплачивать проезд
+и отслеживать время прибытия поездов.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="advantages">
+
+<h2 class="section-title">Преимущества LRT</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Быстро</h3>
+<p>
+Поезда движутся по отдельной линии,
+поэтому не зависят от автомобильных пробок.
+</p>
+</div>
+
+<div class="card">
+<h3>Безопасно</h3>
+<p>
+Современные системы контроля обеспечивают высокий уровень безопасности.
+</p>
+</div>
+
+<div class="card">
+<h3>Комфортно</h3>
+<p>
+В вагонах предусмотрены кондиционеры,
+удобные сиденья и информационные экраны.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="routes">
+
+<h2 class="section-title">Маршрут и станции</h2>
+
+<div class="routes">
+
+<p>
+Маршрут LRT соединит ключевые районы города,
+включая международный аэропорт,
+деловые центры и железнодорожные вокзалы.
+</p>
+
+<table>
+
+<tr>
+<th>Станция</th>
+<th>Район</th>
+<th>Время поездки</th>
+</tr>
+
+<tr>
+<td>Аэропорт</td>
+<td>Есиль</td>
+<td>5 мин</td>
+</tr>
+
+<tr>
+<td>Mega Silk Way</td>
+<td>Есиль</td>
+<td>10 мин</td>
+</tr>
+
+<tr>
+<td>Дом министерств</td>
+<td>Центр</td>
+<td>15 мин</td>
+</tr>
+
+<tr>
+<td>Нурлы Жол</td>
+<td>Алматы</td>
+<td>25 мин</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<section id="tickets">
+
+<h2 class="section-title">Стоимость билетов</h2>
+
+<div class="ticket">
+
+<div class="ticket-box">
+<h3>Стандартный</h3>
+<p>500 ₸</p>
+<p>Обычная поездка по маршруту.</p>
+</div>
+
+<div class="ticket-box">
+<h3>Студенческий</h3>
+<p>250 ₸</p>
+<p>Для студентов и школьников.</p>
+</div>
+
+<div class="ticket-box">
+<h3>Месячный абонемент</h3>
+<p>12000 ₸</p>
+<p>Безлимитные поездки на месяц.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="gallery">
+
+<h2 class="section-title">Фотографии LRT</h2>
+
+<div class="gallery">
+
+<img src="https://yt3.googleusercontent.com/VJzZpVxLw_s9jnqgHlGjEr7mZAxHBKBSxTbXTfgIdRVoQUfMxcEtUYqTEyK9Br_Ul68UX0urew=s900-c-k-c0x00ffffff-no-rj">
+
+<img src="https://avatars.mds.yandex.net/i?id=14430cce9a777222bbc8575a2c65c6072978585d-3521501-images-thumbs&n=13"
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Modern_metro_station.jpg">
+
+</div>
+
+</section>
+
+<section id="news">
+
+<h2 class="section-title">Новости</h2>
+
+<div class="news">
+
+<p id="newsText">
+Строительство линий LRT продолжается,
+ведётся установка новых конструкций и станций.
+</p>
+
+<button onclick="changeNews()">
+Показать другую новость
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 LRT Астана | Современный городской транспорт
+</p>
+
+</footer>
+
+<button class="topBtn" id="topBtn" onclick="topScroll()">
+↑
+</button>
+
+<script>
+
+function go(id){
+
+document.getElementById(id).scrollIntoView({
+behavior:'smooth'
+});
+
+}
+
+function changeNews(){
+
+const news = [
+
+"Планируется запуск новых станций в ближайшие годы.",
+
+"LRT поможет уменьшить количество пробок в городе.",
+
+"Современные вагоны будут полностью электрическими.",
+
+"Строительство транспортной системы продолжается ускоренными темпами."
+
+];
+
+const random = Math.floor(Math.random()*news.length);
+
+document.getElementById("newsText").innerText = news[random];
+
+}
+
+window.onscroll = function(){
+
+const btn = document.getElementById("topBtn");
+
+if(document.documentElement.scrollTop > 300){
+
+btn.style.display = "block";
+
+}else{
+
+btn.style.display = "none";
+
+}
+
+}
+
+function topScroll(){
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+}
+
+</script>
+
+</body>
+</html>
